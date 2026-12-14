@@ -10,8 +10,6 @@
 
 # Study Notes: Monolithic Architecture vs Microservices Architecture
 
-Topic: Software Architecture | Based on the provided lecture transcript
-
 ## **1. What is Monolithic Architecture?**
 
 Monolithic architecture is a software architecture in which the entire application's backend business functionalities are developed and maintained within a **single codebase or project**.
@@ -351,3 +349,327 @@ Neither
 ## Introduction to Microservices driven backend Architecture and its advantages
 
 ![alt text](image-11.png)
+
+
+### Notes: Monolithic Architecture vs Microservices Architecture
+1. Introduction
+When building a backend application, one of the fundamental architectural decisions is how to organize the application's business functionalities.
+
+Two common architectural approaches are:
+1. Monolithic Architecture
+2. Microservices Architecture
+Traditionally, many applications were built using monolithic architecture. However, as applications became larger and more complex, microservices gained popularity.
+
+The key difference is how business functionalities are organized, deployed, scaled, and maintained.
+
+2. Monolithic Architecture
+Definition: Monolithic architecture is an approach in which all the backend business functionalities are developed and maintained within a single codebase or project.
+
+Consider an e-commerce application similar to Amazon.
+
+It may contain five major business functionalities:
+
+
+
+
+
+
+
+
+medium.com
+
+
+Business functionality	Responsibility
+User Profile	User details, addresses, account information
+Orders	Creating and retrieving orders
+Products	Product listing and searching
+Payments	Payment processing and gateways
+Notifications	Order and account notifications
+
+How does it work?
+1. The user interacts with the frontend.
+2. The frontend sends an API request to the backend.
+3. The backend processes the request using the relevant package or module.
+4. The backend interacts with the database.
+5. The response is returned to the frontend.
+Important characteristics:
+- One backend codebase.
+- Different business functionalities organized into packages/modules.
+- Usually one shared database in the lecture's example.
+- Entire backend application deployed as one unit.
+- All modules belong to the same application.
+Example
+Suppose the frontend needs to retrieve an order.
+
+It calls an API:
+GET /orders/12345
+
+
+The Orders package processes the request and retrieves the relevant information from the database.
+
+3. Disadvantages of Monolithic Architecture
+The lecture identifies five major challenges.
+3.1 Single Point of Failure
+All business functionalities are deployed together.
+
+If the application server goes down, the entire application becomes unavailable.
+
+For example:
+- User Profile: Unavailable
+- Orders: Unavailable
+- Products: Unavailable
+- Payments: Unavailable
+- Notifications: Unavailable
+3.2 Scalability Challenges
+Suppose an e-commerce platform experiences heavy traffic during Black Friday sales.
+
+Thousands of customers are placing orders simultaneously.
+
+The application needs additional computing resources.
+
+However, because all functionalities are part of one application, scaling the backend also means scaling the entire application rather than independently scaling only the Orders functionality.
+
+This can result in inefficient resource utilization.
+3.3 Deployment Challenges
+Suppose developers identify a bug in the Notifications module.
+
+After fixing the bug, they need to redeploy the entire backend application.
+
+Even though the change is limited to Notifications, the deployment affects the complete application.
+3.4 Technology Stack Limitations
+Suppose the Orders functionality needs better performance.
+
+The development team decides to rewrite it using Python instead of the existing Java technology stack.
+
+In a traditional monolithic architecture, separating and independently replacing one module's technology stack is difficult because all functionalities are part of one application.
+3.5 Tight Coupling
+All business functionalities are closely integrated within the same application.
+
+Consequently:
+- Changes in one module can affect other modules.
+- Independent development becomes harder as complexity increases.
+- Maintenance and upgrades become increasingly difficult.
+Core takeaway: Monolithic architecture becomes challenging when an application grows in complexity and requires independent scaling, deployment, and technology choices.
+
+4. Microservices Architecture
+Definition: Microservices architecture is an approach in which an application is divided into smaller, independently developed and deployed services. Each service focuses on a specific business functionality.
+
+Instead of keeping everything in one backend project, we separate the business functionalities into independent services.
+
+
+
+
+
+
+
+
+blog.algomaster.io
+
+
+For our e-commerce example, we can create five independent microservices.
+Microservice	Responsibility
+User Profile Service	Manages user information
+Orders Service	Manages customer orders
+Products Service	Manages products
+Payments Service	Manages payment transactions
+Notifications Service	Manages notifications
+
+Key characteristics
+- Separate codebase for each service.
+- Independent deployment.
+- Independent scaling.
+- Services can use different technology stacks.
+- Each service can own its database.
+- Services communicate through APIs.
+How does it work?
+Suppose a customer places an order.
+1. The frontend sends an API request.
+2. The Orders Service receives and processes the request.
+3. The Orders Service interacts with its database.
+4. It may communicate with other services when required.
+5. The response is returned to the frontend.
+Each service is responsible for its own business functionality.
+
+5. Advantages of Microservices Architecture
+5.1 Independent Deployment
+Suppose there is a bug in the Notifications Service.
+
+The development team fixes and redeploys only the Notifications Service.
+
+Other services continue running.
+
+For example:
+Service	Status
+User Profile	Running
+Orders	Running
+Products	Running
+Payments	Running
+Notifications	Unavailable
+
+Users can still access their profiles, products, orders, and payments.
+
+Only the notification functionality is affected.
+5.2 Independent Scalability
+Suppose the Orders Service experiences heavy traffic during a festival sale.
+
+We can increase the resources allocated to the Orders Service without unnecessarily scaling the other services.
+
+This allows more efficient resource utilization.
+5.3 Technology Independence
+Different services can use different programming languages and technologies.
+
+For example:
+Service	Technology
+Orders	Java + Spring Boot
+Payments	JavaScript + Node.js
+Products	Python
+Notifications	Ruby
+User Profile	Java
+
+The services communicate using APIs, so they do not necessarily need to share the same programming language.
+5.4 Database Independence
+Each microservice can own its database.
+
+For example:
+- Orders Service → SQL database
+- Products Service → MongoDB
+- Payments Service → SQL database
+- User Profile Service → SQL database
+The Orders Service can migrate its database without directly changing the databases of other services.
+5.5 Loose Coupling
+Each service has its own responsibility and can be developed, maintained, and deployed independently.
+
+This makes it easier to manage large and evolving applications.
+
+6. Monolithic vs Microservices: Comparison
+This is the most important comparison to remember from the lecture.
+Parameters	Monolithic	Microservices
+Codebase	Single codebase	Multiple codebases
+Architecture	One application	Multiple independent services
+Deployment	Entire application	Individual services
+Scalability	Generally application-level	Independent service-level
+Database	Often shared	Independently owned
+Technology stack	Generally shared	Can differ between services
+Failure impact	Can affect entire application	Can be isolated to a service
+Maintenance	More difficult as complexity grows	Independent service maintenance
+Coupling	Generally tighter	Generally looser
+Complexity	Relatively simple initially	More operational complexity
+
+
+7. When Should We Use Which Architecture?
+Choose Monolithic Architecture when:
+- The application is relatively small.
+- There are limited business functionalities.
+- The development team is small.
+- The application does not require independent service scaling.
+- Simplicity is more important than distributed architecture.
+Choose Microservices Architecture when:
+- The application has multiple complex business domains.
+- Different functionalities have different scaling requirements.
+- Independent deployment is important.
+- Different teams work on different business functionalities.
+- Different technology stacks are required for different services.
+Important observation from the lecture:
+
+Not every application needs microservices. Blindly adopting microservices simply because large technology companies use them is not a good architectural decision.
+
+8. Practical System Design Example: E-commerce Application
+Let's connect the concepts to an actual product.
+
+
+
+
+
+
+
+
+linkedin.com
+
+
+Imagine we are building an e-commerce platform.
+
+Monolithic approach:
+E-Commerce Application
+│
+├── User Module
+├── Product Module
+├── Order Module
+├── Payment Module
+└── Notification Module
+        |
+    Database
+
+
+Everything is maintained and deployed as one backend application.
+
+Microservices approach:
+E-Commerce Application
+│
+├── User Service
+│      └── User Database
+│
+├── Product Service
+│      └── Product Database
+│
+├── Order Service
+│      └── Order Database
+│
+├── Payment Service
+│      └── Payment Database
+│
+└── Notification Service
+       └── Notification Database
+
+
+Each service is independently maintained and communicates with other services through APIs.
+
+9. Important Concepts to Remember
+Concept	Meaning
+Codebase	Collection of source code belonging to a project
+Deployment	Making an application or service available in an environment
+Scalability	Ability to handle increasing workload
+Independent scaling	Increasing resources for a particular service
+Tight coupling	Components have strong dependencies on each other
+Loose coupling	Components have fewer direct dependencies
+Microservice	Small, independently deployable business service
+API	Interface through which software components communicate
+Database ownership	A service manages its own data and database interactions
+
+
+10. My Key Takeaways from This Lecture
+1. Monolithic architecture is not necessarily bad. It is often a good starting point for smaller applications.
+2. The major limitation of monolithic architecture is that all business functionalities are deployed and scaled together.
+3. Microservices divide an application based on business functionalities.
+4. Independent deployment and independent scalability are major benefits of microservices.
+5. Different microservices can use different programming languages and databases.
+6. Microservices reduce direct coupling but introduce distributed-system complexity.
+7. Architectural decisions should be based on business requirements rather than technology trends.
+
+11. Questions to Explore in the Next Stage of Learning
+These are the concepts worth investigating after understanding this lecture.
+- How do microservices communicate with each other?
+- What is synchronous vs asynchronous communication?
+- What is an API Gateway, and why is it needed?
+- How does service discovery work?
+- What happens when one microservice calls another and the second service is unavailable?
+- How do we maintain data consistency across multiple databases?
+- What are distributed transactions?
+- How do Docker and Kubernetes help deploy microservices?
+- How do we monitor and troubleshoot a distributed application?
+12. Practical Exercise: Build an E-commerce Application
+Rather than just memorizing architectural definitions, try applying them.
+Exercise: Design the same application in two architectures.
+Recommended learning activity
+0 of 8 completed
+0%
+
+
+
+[ ] Identify five business functionalities of an e-commerce application.
+[ ] Create a single backend project with separate modules.
+[ ] Connect the modules to a database.
+[ ] Identify how the application behaves when one module has a bug.
+[ ] Separate the modules into independent microservices.
+[ ] Give each service ownership of its data.
+[ ] Implement API communication between services.
+[ ] Compare deployment, scalability and failure scenarios.
