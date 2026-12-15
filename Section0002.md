@@ -367,17 +367,7 @@ Definition: Monolithic architecture is an approach in which all the backend busi
 
 Consider an e-commerce application similar to Amazon.
 
-It may contain five major business functionalities:
-
-
-
-
-
-
-
-
-medium.com
-
+**It may contain five major business functionalities:**
 
 Business functionality	Responsibility
 User Profile	User details, addresses, account information
@@ -386,19 +376,21 @@ Products	Product listing and searching
 Payments	Payment processing and gateways
 Notifications	Order and account notifications
 
-How does it work?
+### How does it work?
 1. The user interacts with the frontend.
 2. The frontend sends an API request to the backend.
 3. The backend processes the request using the relevant package or module.
 4. The backend interacts with the database.
 5. The response is returned to the frontend.
-Important characteristics:
+
+**Important characteristics:**  
 - One backend codebase.
 - Different business functionalities organized into packages/modules.
 - Usually one shared database in the lecture's example.
 - Entire backend application deployed as one unit.
 - All modules belong to the same application.
-Example
+
+**Example**  
 Suppose the frontend needs to retrieve an order.
 
 It calls an API:
@@ -407,7 +399,7 @@ GET /orders/12345
 
 The Orders package processes the request and retrieves the relevant information from the database.
 
-3. Disadvantages of Monolithic Architecture
+1. Disadvantages of Monolithic Architecture
 The lecture identifies five major challenges.
 3.1 Single Point of Failure
 All business functionalities are deployed together.
@@ -445,26 +437,18 @@ In a traditional monolithic architecture, separating and independently replacing
 3.5 Tight Coupling
 All business functionalities are closely integrated within the same application.
 
-Consequently:
+Consequently:  
 - Changes in one module can affect other modules.
 - Independent development becomes harder as complexity increases.
 - Maintenance and upgrades become increasingly difficult.
 Core takeaway: Monolithic architecture becomes challenging when an application grows in complexity and requires independent scaling, deployment, and technology choices.
 
-4. Microservices Architecture
+4. **Microservices Architecture**
 Definition: Microservices architecture is an approach in which an application is divided into smaller, independently developed and deployed services. Each service focuses on a specific business functionality.
 
 Instead of keeping everything in one backend project, we separate the business functionalities into independent services.
 
-
-
-
-
-
-
-
 blog.algomaster.io
-
 
 For our e-commerce example, we can create five independent microservices.
 Microservice	Responsibility
@@ -474,14 +458,15 @@ Products Service	Manages products
 Payments Service	Manages payment transactions
 Notifications Service	Manages notifications
 
-Key characteristics
+**Key characteristics**  
 - Separate codebase for each service.
 - Independent deployment.
 - Independent scaling.
 - Services can use different technology stacks.
 - Each service can own its database.
 - Services communicate through APIs.
-How does it work?
+
+**How does it work?**  
 Suppose a customer places an order.
 1. The frontend sends an API request.
 2. The Orders Service receives and processes the request.
@@ -490,8 +475,9 @@ Suppose a customer places an order.
 5. The response is returned to the frontend.
 Each service is responsible for its own business functionality.
 
-5. Advantages of Microservices Architecture
-5.1 Independent Deployment
+5. **Advantages of Microservices Architecture**  
+
+**5.1 Independent Deployment**  
 Suppose there is a bug in the Notifications Service.
 
 The development team fixes and redeploys only the Notifications Service.
@@ -499,35 +485,36 @@ The development team fixes and redeploys only the Notifications Service.
 Other services continue running.
 
 For example:
-Service	Status
-User Profile	Running
-Orders	Running
-Products	Running
-Payments	Running
-Notifications	Unavailable
+Service	Status  
+User Profile	Running  
+Orders	Running  
+Products	Running  
+Payments	Running  
+Notifications	Unavailable  
 
 Users can still access their profiles, products, orders, and payments.
 
 Only the notification functionality is affected.
-5.2 Independent Scalability
+
+**5.2 Independent Scalability**  
 Suppose the Orders Service experiences heavy traffic during a festival sale.
 
 We can increase the resources allocated to the Orders Service without unnecessarily scaling the other services.
 
 This allows more efficient resource utilization.
-5.3 Technology Independence
+**5.3 Technology Independence**  
 Different services can use different programming languages and technologies.
 
-For example:
-Service	Technology
-Orders	Java + Spring Boot
-Payments	JavaScript + Node.js
-Products	Python
-Notifications	Ruby
-User Profile	Java
+For example:  
+Service	Technology  
+Orders	Java + Spring Boot  
+Payments	JavaScript + Node.js  
+Products	Python  
+Notifications	Ruby  
+User Profile	Java  
 
 The services communicate using APIs, so they do not necessarily need to share the same programming language.
-5.4 Database Independence
+**5.4 Database Independence**  
 Each microservice can own its database.
 
 For example:
@@ -541,7 +528,7 @@ Each service has its own responsibility and can be developed, maintained, and de
 
 This makes it easier to manage large and evolving applications.
 
-6. Monolithic vs Microservices: Comparison
+1. **Monolithic vs Microservices: Comparison**
 This is the most important comparison to remember from the lecture.
 Parameters	Monolithic	Microservices
 Codebase	Single codebase	Multiple codebases
@@ -556,14 +543,14 @@ Coupling	Generally tighter	Generally looser
 Complexity	Relatively simple initially	More operational complexity
 
 
-7. When Should We Use Which Architecture?
+7. **When Should We Use Which Architecture?**
 Choose Monolithic Architecture when:
 - The application is relatively small.
 - There are limited business functionalities.
 - The development team is small.
 - The application does not require independent service scaling.
 - Simplicity is more important than distributed architecture.
-Choose Microservices Architecture when:
+**Choose Microservices Architecture when:**
 - The application has multiple complex business domains.
 - Different functionalities have different scaling requirements.
 - Independent deployment is important.
@@ -575,13 +562,6 @@ Not every application needs microservices. Blindly adopting microservices simply
 
 8. Practical System Design Example: E-commerce Application
 Let's connect the concepts to an actual product.
-
-
-
-
-
-
-
 
 linkedin.com
 
